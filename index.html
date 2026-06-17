@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lizeth Saori | Mis XV Años</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffd6e8,#ffc1dc,#ffb3d4);
+overflow-x:hidden;
+}
+#musicBtn{
+position:fixed;top:15px;right:15px;z-index:9999;
+border:none;padding:12px 18px;border-radius:30px;
+background:#e75480;color:#fff;font-weight:600;cursor:pointer;
+box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+.envelope-wrapper{
+height:100vh;display:flex;justify-content:center;align-items:center;
+padding:20px;
+}
+.envelope{
+width:360px;height:240px;position:relative;cursor:pointer;
+}
+.base{
+position:absolute;inset:0;background:#f48fb1;border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.flap{
+position:absolute;top:0;left:0;width:100%;height:60%;
+background:#ec407a;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:1.2s;
+z-index:2;
+}
+.text{
+position:absolute;inset:0;display:flex;flex-direction:column;
+justify-content:center;align-items:center;color:#fff;z-index:1;
+}
+.text h1{font-family:"Great Vibes";font-size:56px}
+.text p{margin-top:8px}
+.open .flap{transform:rotateX(180deg)}
+.invitation{
+display:none;
+}
+.open + .invitation{
+display:block;
+animation:fade 1s ease;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.hero{
+position:relative;
+min-height:100vh;
+background:#fff;
+}
+.hero img{
+width:100%;
+height:100vh;
+object-fit:contain;
+display:block;
+background:#fff;
+}
+.overlay{
+position:absolute;bottom:0;left:0;right:0;
+padding:40px 20px;
+background:linear-gradient(to top,rgba(214,51,132,.95),transparent);
+color:white;text-align:center;
+}
+.overlay h1{
+font-family:"Great Vibes";
+font-size:72px;
+}
+.overlay h2{
+letter-spacing:4px;
+font-weight:300;
+}
+.section{
+max-width:900px;
+margin:auto;
+padding:50px 20px;
+text-align:center;
+color:#8e2453;
+}
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:25px;
+}
+.box{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.box span{
+font-size:28px;
+font-weight:bold;
+display:block;
+}
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:15px 30px;
+background:#e75480;
+color:white;
+text-decoration:none;
+border-radius:40px;
+}
+@media(max-width:600px){
+.overlay h1{font-size:54px}
+.countdown{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<button id="musicBtn">🎵 Música</button>
+
+<div class="envelope-wrapper">
+<div class="envelope" id="env">
+<div class="base"></div>
+<div class="flap"></div>
+<div class="text">
+<h1>Lizeth Saori</h1>
+<p>Mis XV Años ✨</p>
+<p>Toca para abrir</p>
+</div>
+</div>
+
+<div class="invitation">
+<section class="hero">
+<img src="Sin titulo-1.jpg" alt="Lizeth Saori">
+<div class="overlay">
+<h1>Lizeth Saori</h1>
+<h2>MIS XV AÑOS</h2>
+</div>
+</section>
+
+<section class="section">
+<h2>Hoy aquel sueño de princesa se convierte en realidad...</h2>
+<br>
+<p>
+Con la bendición de Dios y el amor de mi familia,
+te invito a compartir conmigo este día tan especial.
+</p>
+
+<h3 style="margin-top:30px;">📅 04 de Julio de 2026</h3>
+<h3>🕓 4:00 PM</h3>
+
+<div class="countdown">
+<div class="box"><span id="d">0</span>Días</div>
+<div class="box"><span id="h">0</span>Horas</div>
+<div class="box"><span id="m">0</span>Minutos</div>
+<div class="box"><span id="s">0</span>Segundos</div>
+</div>
+
+<a class="btn" target="_blank"
+href="https://maps.app.goo.gl/cF6hudUc3L2WsJAp6?g_st=iwb">
+📍 Ver Ubicación
+</a>
+
+<p style="margin-top:40px;font-size:20px;">
+✨ Será un honor contar con tu presencia ✨
+</p>
+</section>
+</div>
+</div>
+
+<script>
+document.getElementById('env').onclick=function(){
+ this.classList.add('open');
+ document.querySelector('.envelope-wrapper').style.height='auto';
+}
+
+const target=new Date("2026-07-04T16:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=target-now;
+document.getElementById('d').innerText=Math.floor(diff/86400000);
+document.getElementById('h').innerText=Math.floor(diff%86400000/3600000);
+document.getElementById('m').innerText=Math.floor(diff%3600000/60000);
+document.getElementById('s').innerText=Math.floor(diff%60000/1000);
+},1000);
+</script>
+
+</body>
+</html>
